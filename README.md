@@ -154,13 +154,97 @@ across subjects after averaging 50 seeds within each subject.
 | Shader 2021 | 0.391 ± 0.070 | 0.430 ± 0.097 | **0.442 ± 0.119** | 0.431 ± 0.121 |
 | SujinBak 2019 | 0.404 ± 0.081 | 0.462 ± 0.119 | 0.500 ± 0.142 | **0.530 ± 0.151** |
 
-### Gunther 2014 comparison with prior work (fNIRS-only pretraining)
+### Comparison with State-of-the-Art Supervised & Pretrained Models across Three fNIRS Datasets (cognitive, auditory, motor)
 
-Within-subject few-shot **accuracy** for mental arithmetic versus rest. Prior
-results are reproduced from the cited source used in the forthcoming
-manuscript. Differences in preprocessing, sampling, patch duration, and
-evaluation make this a contextual comparison rather than a controlled
-head-to-head benchmark.
+**MtReNIRS-LP achieved the highest mean macro-F1 in 10 of 12 few-shot
+settings overall and in all 12 among frozen encoders.** It led all seven
+models at 2 and 4 shots on every dataset. LoBrAMamba led on Gunther at
+6 and 8 shots.
+
+We reconstructed 10-second trials from the public recordings because the
+original processed trials and split files were unavailable. We reevaluated
+all seven models on shared splits, so the MtReNIRS-LP scores differ from
+those in the original benchmarks above.
+
+Values are **macro-F1 (%)**, reported as mean ± population SD across
+participants. For each shot count, we averaged 50 draws per participant
+before computing the group statistics. Shots are labeled trials per class.
+**Bold** and <ins>underline</ins> mark the highest and second-highest
+means in each column before rounding.
+
+#### Gunther 2014 (n = 8)
+
+| Model | LOSO | 2-shot | 4-shot | 6-shot | 8-shot |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| **Fully supervised** | | | | | |
+| [fNIRS-T](https://doi.org/10.1109/JBHI.2022.3140531) | 81.9 ± 6.4 | 59.2 ± 8.8 | 62.5 ± 9.8 | 66.2 ± 10.1 | 67.0 ± 9.5 |
+| [fNIRS4D](https://doi.org/10.1109/TIM.2026.3693454) | 76.8 ± 8.0 | 74.4 ± 11.9 | 81.1 ± 10.0 | 84.3 ± 9.2 | 85.9 ± 8.4 |
+| [LoBrAMamba](https://doi.org/10.1109/TII.2025.3632147) | 84.1 ± 10.7 | <ins>77.1</ins> ± 9.7 | <ins>84.0</ins> ± 8.3 | **89.0** ± 6.7 | **90.4** ± 5.5 |
+| **Pretrained · linear probe** | | | | | |
+| [Jung-MAE-LP](https://doi.org/10.1109/BCI65088.2025.10931275) | **85.9** ± 5.3 | 73.3 ± 9.0 | 82.8 ± 8.3 | 87.4 ± 7.1 | 89.3 ± 6.2 |
+| [GeoNIRS-Base-LP](https://arxiv.org/abs/2610.17845) | 70.4 ± 15.3 | 69.7 ± 10.8 | 75.3 ± 11.4 | 78.9 ± 10.1 | 80.2 ± 9.5 |
+| [GeoNIRS-Large-LP](https://arxiv.org/abs/2610.17845) | 82.5 ± 8.8 | 72.4 ± 11.0 | 79.9 ± 10.1 | 84.3 ± 8.4 | 86.5 ± 7.1 |
+| **MtReNIRS-LP (ours)** | <ins>84.7</ins> ± 9.1 | **79.3** ± 11.5 | **84.9** ± 9.3 | <ins>88.8</ins> ± 7.1 | <ins>90.0</ins> ± 6.4 |
+
+#### Shader 2021 (n = 8)
+
+| Model | LOSO | 2-shot | 4-shot | 6-shot | 8-shot |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| **Fully supervised** | | | | | |
+| [fNIRS-T](https://doi.org/10.1109/JBHI.2022.3140531) | 41.5 ± 10.6 | 34.4 ± 3.9 | 35.6 ± 6.2 | 37.3 ± 7.0 | 37.7 ± 8.3 |
+| [fNIRS4D](https://doi.org/10.1109/TIM.2026.3693454) | 40.8 ± 5.6 | 35.7 ± 3.9 | 38.2 ± 6.6 | 39.6 ± 8.6 | 39.2 ± 10.8 |
+| [LoBrAMamba](https://doi.org/10.1109/TII.2025.3632147) | 34.0 ± 5.7 | 37.2 ± 5.2 | <ins>41.1</ins> ± 8.1 | 41.1 ± 9.6 | 41.2 ± 13.2 |
+| **Pretrained · linear probe** | | | | | |
+| [Jung-MAE-LP](https://doi.org/10.1109/BCI65088.2025.10931275) | <ins>41.6</ins> ± 11.1 | <ins>37.3</ins> ± 5.5 | 40.1 ± 8.3 | 41.0 ± 9.4 | 41.1 ± 11.5 |
+| [GeoNIRS-Base-LP](https://arxiv.org/abs/2610.17845) | 38.8 ± 9.2 | 36.5 ± 4.7 | 40.0 ± 7.3 | 40.9 ± 8.5 | 41.0 ± 10.1 |
+| [GeoNIRS-Large-LP](https://arxiv.org/abs/2610.17845) | 39.4 ± 6.5 | 37.3 ± 4.5 | 39.9 ± 7.3 | <ins>42.2</ins> ± 8.6 | <ins>41.3</ins> ± 9.9 |
+| **MtReNIRS-LP (ours)** | **44.8** ± 9.0 | **39.5** ± 7.1 | **42.5** ± 10.0 | **43.4** ± 11.1 | **43.1** ± 12.4 |
+
+#### SujinBak 2019 (n = 30)
+
+| Model | LOSO | 2-shot | 4-shot | 6-shot | 8-shot |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| **Fully supervised** | | | | | |
+| [fNIRS-T](https://doi.org/10.1109/JBHI.2022.3140531) | 66.7 ± 18.9 | 33.2 ± 2.4 | 34.8 ± 3.9 | 36.0 ± 4.7 | 37.6 ± 5.7 |
+| [fNIRS4D](https://doi.org/10.1109/TIM.2026.3693454) | 67.2 ± 18.8 | 38.0 ± 5.2 | 42.5 ± 9.1 | 44.7 ± 10.0 | 47.0 ± 12.0 |
+| [LoBrAMamba](https://doi.org/10.1109/TII.2025.3632147) | **69.5** ± 19.1 | <ins>40.8</ins> ± 7.5 | <ins>46.7</ins> ± 11.8 | <ins>50.4</ins> ± 14.5 | <ins>53.7</ins> ± 16.5 |
+| **Pretrained · linear probe** | | | | | |
+| [Jung-MAE-LP](https://doi.org/10.1109/BCI65088.2025.10931275) | 64.7 ± 17.1 | 36.7 ± 4.3 | 40.2 ± 6.5 | 42.9 ± 8.5 | 45.0 ± 9.7 |
+| [GeoNIRS-Base-LP](https://arxiv.org/abs/2610.17845) | 56.8 ± 13.0 | 35.3 ± 3.2 | 38.1 ± 5.2 | 40.3 ± 6.5 | 41.6 ± 7.7 |
+| [GeoNIRS-Large-LP](https://arxiv.org/abs/2610.17845) | 58.5 ± 15.1 | 36.7 ± 4.1 | 39.9 ± 6.4 | 42.7 ± 8.8 | 44.9 ± 9.9 |
+| **MtReNIRS-LP (ours)** | <ins>67.6</ins> ± 17.9 | **41.4** ± 8.9 | **47.0** ± 12.1 | **51.3** ± 14.2 | **53.8** ± 15.7 |
+
+<details>
+<summary>Evaluation protocol</summary>
+
+- **Cross-subject (LOSO).** All seven models shared the same 46 folds,
+  including validation participants. We trained for 50 epochs per fold and
+  evaluated the checkpoint with the highest validation macro-F1 on the
+  held-out participant.
+- **Within-subject few-shot.** All seven models shared the same 9,200
+  support/test splits. We used 200 full-batch updates per draw and evaluated
+  on the remaining trials from the same participant. Both protocols used
+  AdamW with an initial learning rate and weight decay of 0.0001 each.
+- **Fully supervised.** We trained fNIRS-T, fNIRS4D and LoBrAMamba from
+  scratch. For fNIRS4D, we used the cross-subject branch for LOSO and the
+  within-subject branch for few-shot evaluation.
+- **Pretrained.** We froze each encoder and trained a new linear probe (LP).
+  Jung-MAE-LP uses the [GeoNIRS team's reimplementation](https://github.com/GeoNIRS/GeoNIRS/blob/81f8995e5c3aa6b70e55812b194fc04e4e7ea5b7/checkpoint/jung_mae.pt)
+  of Jung et al.'s MAE. For SujinBak, we averaged each GeoNIRS encoder's
+  features over four plausible probe layouts before fitting the probe.
+  Input signals, sampling rates and geometry varied by model.
+
+</details>
+
+### Previously reported accuracy on Gunther 2014
+
+This table reports within-subject **accuracy** for mental arithmetic vs. rest.
+The MtReNIRS row comes from our original evaluation. The MAE, SSCL and
+SleepFM values come from our earlier comparison citing
+[Jung et al.](https://doi.org/10.1109/BCI65088.2025.10931275).
+We did not train those three models for this table. The SSCL and SleepFM
+links identify the original sleep studies. Differences in preprocessing and
+evaluation protocols limit direct comparisons.
 
 | Pretrained model | 2-shot | 4-shot | 6-shot | 8-shot |
 | --- | ---: | ---: | ---: | ---: |
@@ -168,7 +252,7 @@ head-to-head benchmark.
 | [MAE](https://doi.org/10.1109/BCI65088.2025.10931275) | 0.67 ± 0.26 | 0.67 ± 0.12 | 0.75 ± 0.10 | 0.75 ± 0.10 |
 | [SSCL](https://doi.org/10.1109/IJCNN52387.2021.9533305) | 0.70 ± 0.12 | 0.73 ± 0.13 | 0.69 ± 0.22 | 0.69 ± 0.22 |
 | [SleepFM](https://doi.org/10.48550/arXiv.2405.17766) | 0.75 ± 0.06 | 0.62 ± 0.09 | 0.60 ± 0.07 | 0.58 ± 0.13 |
-| [EFRM](https://doi.org/10.1016/j.compbiomed.2025.111292) | 0.67 ± 0.26 | 0.67 ± 0.12 | 0.75 ± 0.10 | 0.75 ± 0.10 |
+
 
 ### Downstream Test datasets
 
