@@ -54,7 +54,7 @@ Install both packages for end-to-end development:
 
 ```bash
 
-git clone https://github.com/msr-central/MtReNIRS
+git clone https://github.com/microsoft/MtReNIRS.git
 
 cd MtReNIRS
 
@@ -230,11 +230,33 @@ means in each column before rounding.
   within-subject branch for few-shot evaluation.
 - **Pretrained.** We froze each encoder and trained a new linear probe (LP).
   Jung-MAE-LP uses the [GeoNIRS team's reimplementation](https://github.com/GeoNIRS/GeoNIRS/blob/81f8995e5c3aa6b70e55812b194fc04e4e7ea5b7/checkpoint/jung_mae.pt)
-  of Jung et al.'s MAE. For SujinBak, we averaged each GeoNIRS encoder's
-  features over four plausible probe layouts before fitting the probe.
+  of Jung et al.'s MAE. For SujinBak, we averaged GeoNIRS features across
+  four source–detector assignments consistent with the published channel
+  layout before fitting the linear probe.
   Input signals, sampling rates and geometry varied by model.
 
 </details>
+
+### Few-shot gains at matched update budgets
+
+In a separate comparison, we used the same 9,200 reconstructed support/test
+splits for both methods. MtReNIRS-LP trained a linear head on the frozen
+encoder. Scratch-FT trained the same encoder architecture and a classification
+head from random initialization. We evaluated both methods after 50 and 200
+full-batch AdamW updates per draw.
+
+**MtReNIRS-LP achieved higher mean macro-F1 in all 12 few-shot settings at
+both update budgets.** Each entry shows the difference in percentage points
+(MtReNIRS-LP minus Scratch-FT), calculated before rounding. Shots are per class.
+
+| Dataset | Updates | 2-shot | 4-shot | 6-shot | 8-shot |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Gunther 2014 | 50 | +8.08 | +8.54 | +8.11 | +7.49 |
+| Gunther 2014 | 200 | +8.07 | +8.49 | +8.51 | +8.13 |
+| Shader 2021 | 50 | +3.73 | +3.72 | +3.67 | +3.61 |
+| Shader 2021 | 200 | +3.75 | +4.32 | +4.10 | +4.65 |
+| SujinBak 2019 | 50 | +5.91 | +8.60 | +10.25 | +10.65 |
+| SujinBak 2019 | 200 | +6.42 | +9.74 | +11.96 | +13.01 |
 
 ### Previously reported accuracy on Gunther 2014
 
