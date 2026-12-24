@@ -28,7 +28,7 @@
  windows. |
 | **Training Dates** | July-August 2026 |
 | **Release date**<br>**Release date in the EU (if different)** | Expected September 2026; expected EU release date: same as
- general release unless otherwise specified.*[[BB1]](#_msocom_1)* |
+ general release unless otherwise specified. |
 | **License** | Open source under the MIT License. |
 | **Model dependencies:** | N/A. MtReNIRS was trained from random initialization and
  is not a modification or fine-tune of a previously released foundation or
@@ -158,9 +158,9 @@ Developers should treat MtReNIRS outputs as research
  superiority over Scratch-FT or Stat-SVM; the leading adaptation method differed
  by dataset.
 
-- The strongest evidence is within-subject few-shot calibration,
- but Shader 2021 improvements over Scratch-FT did not reach significance under
- the prespecified unadjusted tests.
+- The strongest evidence comes from within-subject few-shot calibration.
+  On Shader 2021, gains over Scratch-FT did not reach statistical significance
+  after correction for multiple comparisons.
 
 - The encoder itself does not perform raw-light conversion, motion repair, physiological artifact rejection, signal-quality assessment, or clinical interpretation. The optional package preprocessing helpers provide a generic subset of these preprocessing operations but not the complete training pipeline.
 
@@ -168,8 +168,8 @@ Developers should treat MtReNIRS outputs as research
  not represent all demographic groups, clinical conditions, devices, or
  real-world environments.
 
-- Reported p-values are unadjusted for multiple comparisons;
- small-subject benchmarks have limited inferential resolution.
+- Small cohorts limit statistical power. The manuscript displays unadjusted
+  p-values. Section 3.4 describes the correction for multiple comparisons.
 
 # 3. Quality and performance evaluation
 
@@ -185,18 +185,18 @@ In cross-subject leave-one-subject-out evaluation, the
  highest MtReNIRS point estimates were 0.873±0.078 on Gunther using a frozen
  linear probe, 0.473±0.056 on Shader using full fine-tuning, and 0.703±0.186 on
  SujinBak using LoRA. The leading transfer strategy therefore depended on the
- dataset. Frozen linear probing significantly exceeded CNN and LSTM on Gunther
- and SujinBak and exceeded LSTM on Shader under prespecified unadjusted paired
- tests, but was not uniformly superior to MLP probing, pretrained full
- fine-tuning, Scratch-FT, or Stat-SVM.
+ dataset. After false discovery rate (FDR) correction, the frozen linear
+ probe significantly outperformed CNN and LSTM on Gunther and SujinBak.
+ The difference from LSTM on Shader did not remain significant. Differences
+ from Scratch-FT and Stat-SVM were nonsignificant across all three datasets.
 
-The strongest evidence for transferable representations came
- from within-subject few-shot calibration. Across two, four, six, and eight
- labeled examples per class, the pretrained frozen linear probe had the highest
- point estimate among tested methods on all three datasets. Improvements over
- Scratch-FT were statistically significant at every shot on Gunther and
- SujinBak; Shader showed the same direction without reaching significance. A
- complementary SujinBak channel-reduction study also found the pretrained model
+In the original within-subject benchmark, MtReNIRS-LP had the highest mean
+ macro-F1 among the five methods at 2, 4, 6, and 8 shots per class on each
+ dataset. After FDR correction, gains over Scratch-FT remained significant
+ at all four shot counts on Gunther and SujinBak. The gains on Shader did
+ not reach significance.
+
+A complementary SujinBak channel-reduction study also found the pretrained model
  retained higher median macro-F1 than tested baselines as channels were reduced,
  but this single-dataset analysis does not establish general robustness across
  cortical regions or tasks.
@@ -236,33 +236,27 @@ Boldface marks the highest point estimate within each
 | **SujinBak
  2019** | 0.404 ± 0.081 | 0.462 ± 0.119 | 0.500 ± 0.142 | 0.530 ± 0.151 |
 
-Across all three datasets and all tested shot counts, the
- pretrained linear probe had the highest point estimate among the evaluated
- methods. A complementary SujinBak channel-reduction study evaluated the pretrained model and tested baselines across progressively reduced bilateral channel subsets. The result should be interpreted as a single-dataset robustness analysis..
+These scores come from the original five-method benchmark. Section 3.3
+reports a separate comparison on reconstructed trials. A complementary SujinBak
+channel-reduction study evaluated the pretrained model and tested baselines
+across progressively reduced bilateral channel subsets. The result should be
+interpreted as a single-dataset robustness analysis.
 
-## 3.3 Contextual comparison with prior work
+## 3.3 Comparison with recent supervised and pretrained fNIRS models
 
-| **Gunther 2014 mental-arithmetic-versus-rest few-shot accuracy
- reported by this work and prior studies.** |  |  |  |  |
-| --- | --- | --- | --- | --- |
-| **Pretrained model** | **2-shot** | **4-shot** | **6-shot** | **8-shot** |
-| **MtReNIRS
- (10-s linear probe)** | **0.78 ±
- 0.11** | **0.85 ±
- 0.09** | **0.88 ±
- 0.08** | **0.90 ±
- 0.07** |
-| **MAE** | 0.67 ± 0.26 | 0.67 ± 0.12 | 0.75 ± 0.10 | 0.75 ± 0.10 |
-| **SSCL** | 0.70 ± 0.12 | 0.73 ± 0.13 | 0.69 ± 0.22 | 0.69 ± 0.22 |
-| **SleepFM** | 0.75 ± 0.06 | 0.62 ± 0.09 | 0.60 ± 0.07 | 0.58 ± 0.13 |
-| **EFRM** | 0.67 ± 0.26 | 0.67 ± 0.12 | 0.75 ± 0.10 | 0.75 ± 0.10 |
+We reconstructed 10-second trials from the public recordings and evaluated
+seven models on shared LOSO folds and few-shot splits. We trained fNIRS-T,
+fNIRS4D, and LoBrAMamba from scratch and fitted linear probes on four frozen
+encoders (Jung-MAE, GeoNIRS-Base, GeoNIRS-Large, and MtReNIRS). For Jung-MAE,
+we used the GeoNIRS authors' reimplementation.
 
-MtReNIRS has the highest reported point estimate at every
- matched 2–8-shot setting. This comparison is contextual rather than a
- controlled head-to-head evaluation: MtReNIRS uses a 10-second configuration,
- EFRM uses a 2-second patch, and preprocessing, sampling, evaluation, and
- uncertainty definitions may differ across studies. The prior-work values are
- reproduced from the comparison reported by Jung et al.
+MtReNIRS-LP had the highest mean macro-F1 in **10 of 12 few-shot settings
+overall and all 12 among frozen encoders**. LoBrAMamba led on Gunther at
+6 and 8 shots. These rankings are descriptive. The [README](README.md#results-snapshot)
+reports the results and evaluation protocols.
+
+The [earlier Gunther accuracy comparison](README.md#previously-reported-accuracy-on-gunther-2014)
+lists the published 2–8-shot results for MAE, SSCL, and SleepFM separately.
 
 **Fully supervised context.** fNIRS-T reported accuracies
  of 0.54 ± 0.15, 0.58 ± 0.13, 0.69 ± 0.10, and 0.88 ± 0.09 at 6, 12, 18, and 24
@@ -303,12 +297,13 @@ Cross-subject evaluation used leave-one-subject-out folds.
  were averaged within each subject before calculating the across-subject mean
  and population standard deviation.
 
-Paired effects were computed at the subject level.
- Confidence intervals used 20,000 subject-bootstrap replicates with seed 1337,
- and two-sided Wilcoxon signed-rank tests were unadjusted for multiple
- comparisons. Comparisons with prior published methods are contextual rather
- than controlled because preprocessing, sampling, patch duration, and
- uncertainty definitions may differ.
+We computed paired differences within participants and used 20,000
+participant-level bootstrap replicates (seed 1337) for confidence intervals.
+We applied the Benjamini–Hochberg procedure at 5% FDR to the two-sided
+Wilcoxon signed-rank tests separately for LOSO (53 tests) and few-shot
+calibration (216 tests). For original p-values reported with limited
+precision, we repeated the correction at both bounds implied by rounding
+or reporting limits. The conclusions were unchanged.
 
 ## 3.5 Safety evaluation and red-teaming
 
@@ -370,7 +365,7 @@ Training data consisted of fNIRS time-series measurements
  quality, demographics, coordinate fidelity, and task coverage vary across
  sources. Exact source URL or version metadata for Chen 2023, Shin 2017, and
  Spape 2023 should be verified against the source publications before any independent
- raw-data reconstruction.[[BB2]](#_msocom_2)
+ raw-data reconstruction.
 
 **4.1.1 Size of dataset and characteristics**
 
@@ -378,112 +373,31 @@ Training data consisted of fNIRS time-series measurements
 
 **4.1.2.B Text training data content:** Not applicable. Text data is not part of the training data.
 
-*Instructions: Answer with a brief, professional
- free text response. Briefly list the main categories of text data present in
- the training data (e.g. fiction and nonfiction text, scientific text, press
- publications, legal and official documents, social media comments, source
- code). If this type of data is not part of the training data, answer, “Not
- applicable.”*
-
 **4.1.2.C Image training data size:** Not applicable. Images are not part of the training data.
 
 **4.1.2.D Image training data content:** Not applicable. Images are not part of the training data.
-
-*[Instructions: Answer with a brief, professional
- free text response. Briefly list the main categories of image data present in
- the training data (e.g. photography, visual art works, infographics, social
- media images, logos, brands). If this type of data is not part of the training
- data, answer, “Not applicable.”]*
 
 **4.1.3.A Audio training data size:** Not applicable. Audio data is not part of the training data.
 
 **4.1.3.B Audio training data content:** Not applicable. Audio data is not part of the training data.
 
-*[Instructions: Answer with a brief, professional
- free text response. Briefly list the main categories of audio data present in
- the training data (e.g., musical compositions and recordings, audiobooks, radio
- shows and podcasts, private audio communication). If this type of data is not
- part of the training data, answer, “Not applicable.”]*
-
 **4.1.4.A Video training data size:** Not applicable. Video data is not part of the training data.
 
 **4.1.4.B Video training data content:** Not applicable. Video data is not part of the training data.
 
-*[Instructions: Answer with a brief, professional
- free text response. Briefly list the main categories of video data present in
- the training data (e.g., music videos, films, TV programs, performances, video
- games, video clips, journalistic videos, social media videos). If this type of
- data is not part of the training data, answer, “Not applicable.”]*
-
 **4.1.5.A Other training data size:** The primary fNIRS training profile contained 203,420 non-overlapping 10-second windows sampled at 10 Hz, equivalent to approximately 565.1 hours of signal data across 266 subject-dataset entries and 1,387 runs.
-
-*[Instructions: If other modalities are present in
- the training data, answer this question with a brief, professional free text
- response. If not, answer, “Not applicable.” Briefly describe each additional
- modality present in the training data. For each modality, describe the
- approximate size.]*
 
 **4.1.5.B Other training data content:** Numerical fNIRS time-series measurements of oxygenated hemoglobin (HbO) and deoxygenated hemoglobin (HbR) concentration signals, spanning cognitive, motor, auditory, emotion, attention, anesthesia, neurofeedback, and driving research paradigms.
 
-*[Instructions: If other modalities are present in
- the training data, answer this question with a brief, professional free text
- response. If not, answer, “Not applicable.” Briefly describe the main
- categories of content present in the training data for this modality. See the
- rows above for examples of the appropriate level of granularity.]*
-
 **4.1.6 Latest date of data (acquisition/collection for model training):** August 2026
-
-*[Instructions: Answer in DD-MMM-YYYY format, where
- month is the abbreviated month. Example date: 01-Jan-2025. Indicate the latest
- date when Microsoft collected/obtained the data for the model training. If the
- model is continuously trained on new or dynamic data after this date, say that
- it collection is ongoing instead of listing a specific date.]*
 
 **4.1.7 Is data collection ongoing to update the model with new data collection after deployment?** No.
 
 **4.1.8 Date the training dataset was first used to train the model:** Jul 2026
 
-*[Instructions: Use MMM YYYY format, where month is
- the abbreviated month. Example: Jan 2025. Enter the first month and year that
- the training dataset was used to train the model. If the training dataset
- changed over time, enter the earliest month and year that model training began
- using any part of the dataset.]*
-
 **4.1.9 Rationale or purpose of data selection:** The datasets were selected to broaden coverage across devices, montages, cortical regions, tasks, signal representations, and study populations, supporting research on transferable fNIRS representations. Their public availability also supports scientific reproducibility, subject to the original providers’ terms and licenses.
 
-*[Instructions: Answer with a brief, professional
- free text response. In 1–3 sentences, explain why these datasets were chosen
- and how they support the model’s intended use. For example: “Datasets were
- selected to maximize coverage of conversational English and technical domains,
- supporting the model’s use in enterprise productivity scenarios.” You may find
- it helpful to describe any specific characteristics of the dataset that were
- unique (if that was the case) and made it valuable. For example, the dataset
- represented a group/topic/concept not well represented in other
- datasets. Use a professional, objective tone. Common reasons you
- can use include but are not limited to:*
-
-- *This
- dataset was identified as the most appropriate publicly available source
- for [specific purpose]. While the dataset has limitations, at the time of
- use, it represented the best option among existing alternatives.*
-
-- *Publicly
- available dataset was selected as it allows for replication of
- scientific findings*
-
-- *Dataset
- reflects new datatypes that accelerate innovation in model design or
- capabilities]*
-
 4.2 List of data sources
-
-*[Instructions: In this section “dataset” should be
- understood as a single, pre-packaged collection of data. The filtering and pre-
- processing of data collected from the same pre-packaged collection should not
- be considered a new dataset to be disclosed separately in the sections below.
- If a particular dataset can be assigned to more than one of the categories
- below, providers should select the most relevant category and only report the
- dataset in that category, except in the case of synthetic data.]*
 
 4.2.1 Publicly available datasets
 
@@ -507,8 +421,6 @@ Training data consisted of fNIRS time-series measurements
 **4.3.1 Was personal data used to train the model?** Microsoft
  follows applicable laws and best practices pertaining to personal data.
 
-*[Instructions: Do not modify this text]*
-
 4.4 Synthetic data
 
 **4.4.1 Was any synthetic AI-generated data used to train the model?** No.
@@ -523,16 +435,12 @@ Training data consisted of fNIRS time-series measurements
  follows applicable laws and best practices for processing data protected by
  copyright, trademark, or patent.
 
-*[Instructions: Do not modify this text]*
-
 4.4.2 Other information
 
 **4.4.2A Does the dataset include information about
  consumer groups without revealing individual consumer identities?** Microsoft
  follows applicable laws and best practices for protecting consumer
  identities.
-
-*[Instructions: Do not modify this text]*
 
 **4.4.2B Was the dataset cleaned or modified before model training?** Yes.
 
@@ -550,12 +458,3 @@ Detailed architecture, preprocessing, benchmark,
  reproducibility facts include a six-layer, 128-dimensional Transformer encoder;
  25% random masking; a 10-second primary token configuration; dataset-balanced
  pretraining; subject-level evaluation. Within the selected training run, the released epoch checkpoint was selected using self-supervised validation reconstruction loss. Selection among candidate preprocessing and model configurations also considered downstream transfer evaluation.
-
-[[BB1]](#_msoanchor_1)Reminder
- to update when you go to publish. Just one date is sufficient here if it’s the
- same for EU and elsewhere (common).
-
-[[BB2]](#_msoanchor_2)The
- template calls for just a high-level paragraph here, and then the other details
- Tony provided should be distributed across section 4, where requested by the
- template. Sorry for the nuisance and thank you!
