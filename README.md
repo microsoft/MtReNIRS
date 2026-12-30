@@ -297,25 +297,26 @@ The following datasets are used only for downstream evaluation and are not inclu
 
 ## Citation
 
-If you use MtReNIRS, please cite the accompanying paper. It has been submitted
-to the IEEE Open Journal of Signal Processing (OJSP) as part of the ICASSP 2027
-track; the decision is pending, so publication details will be added when
-available.
+If you use MtReNIRS, please cite our paper, which has been accepted for
+publication in the IEEE Open Journal of Signal Processing (OJSP) as part
+of the ICASSP 2027 track.
 
 > Tony Chae, Kleanthis Avramidis, Dimitra Emmanouilidou, and Ivan J. Tashev,
 > “MtReNIRS: A Self-Supervised Foundation Model for Transferable Neurovascular
-> Representations,” submitted to *IEEE Open Journal of Signal Processing* as
-> part of the ICASSP 2027 track.
+> Representations,” *IEEE Open Journal of Signal Processing*, accepted for
+> publication, 2026. [arXiv](https://arxiv.org/abs/2610.36159)
 
 ```bibtex
-@misc{chae2026mtrenirsselfsupervisedfoundationmodel,
-      title={MtReNIRS: A Self-Supervised Foundation Model for Transferable Neurovascular Representations}, 
-      author={Tony Chae and Kleanthis Avramidis and Dimitra Emmanouilidou and Ivan J. Tashev},
-      year={2026},
-      eprint={2610.36159},
-      archivePrefix={arXiv},
-      primaryClass={eess.SP},
-      url={https://arxiv.org/abs/2610.36159}, 
+@article{chae2026mtr enirs,
+  title={{MtReNIRS}: A Self-Supervised Foundation Model for Transferable Neurovascular Representations},
+  author={Chae, Tony and Avramidis, Kleanthis and Emmanouilidou, Dimitra and Tashev, Ivan J.},
+  journal={IEEE Open Journal of Signal Processing},
+  year={2026},
+  note={Accepted for publication},
+  eprint={2610.36159},
+  archivePrefix={arXiv},
+  primaryClass={eess.SP},
+  url={https://arxiv.org/abs/2610.36159}
 }
 ```
 
